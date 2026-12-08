@@ -31,7 +31,7 @@ LAYOUT: 모바일 한 줄 스크롤, 고민(남색) → 답(밝은 바탕) 교�
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:20px}
 body{margin:0;background:#e4e6f2;color:var(--ink);font:16px/1.6 "Noto Sans KR",system-ui,sans-serif;word-break:keep-all;overflow-x:clip}
-.page{max-width:480px;margin:0 auto;background:var(--white);padding-bottom:84px;box-shadow:0 0 40px rgba(22,26,69,.12)}
+.page{overflow-x:hidden;overflow-x:clip;max-width:480px;margin:0 auto;background:var(--white);padding-bottom:84px;box-shadow:0 0 40px rgba(22,26,69,.12)}
 img{display:block;max-width:100%}
 .sec{position:relative;padding:64px 22px 60px;text-align:center}
 .sec.v::after{content:"";position:absolute;left:0;right:0;bottom:-30px;height:31px;background:inherit;clip-path:polygon(0 0,100% 0,50% 100%);z-index:2}
@@ -54,7 +54,7 @@ img{display:block;max-width:100%}
 .desc{font-size:16px;color:var(--sub);margin:18px auto 0;max-width:380px}
 .dark .desc,.deep .desc{color:#cfd3f3}
 .q{display:inline-flex;align-items:center;gap:8px;font-size:15px;font-weight:700;color:var(--navy);background:#fff;border:1px solid var(--line);border-radius:99px;padding:8px 16px 8px 8px;margin-bottom:18px;box-shadow:0 4px 14px rgba(75,87,214,.10)}
-.q b{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--blue);color:#fff;font-size:14px}
+.q b{flex:none;display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--blue);color:#fff;font-size:14px}
 .dark .q,.deep .q{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.18);color:#fff;box-shadow:none}
 .dark .q b,.deep .q b{background:var(--peri);color:var(--navy)}
 .card{background:#fff;border-radius:18px;padding:22px 20px;text-align:left;box-shadow:0 6px 22px rgba(22,26,69,.08)}
@@ -74,7 +74,7 @@ img{display:block;max-width:100%}
 .laurel div{line-height:1.25}.laurel small{display:block;font-size:13px;color:#e8dcbc}.laurel strong{font-size:22px;font-weight:900;color:#f1e3bd}
 .infobar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:28px;border:1px solid rgba(255,255,255,.18);border-radius:16px;background:rgba(255,255,255,.05)}
 .infobar div{padding:14px 4px}.infobar div+div{border-left:1px solid rgba(255,255,255,.14)}
-.infobar strong{display:block;font-size:16px;font-weight:900;white-space:nowrap}.infobar span{font-size:12.5px;color:#b9bfe8}
+.infobar strong{display:block;font-size:clamp(14px,4.2vw,16px);font-weight:900;white-space:nowrap}.infobar span{display:block;font-size:clamp(11.5px,3.4vw,12.5px);color:#b9bfe8;word-break:keep-all}
 /* 말풍선 */
 .bubbles{display:grid;gap:14px;margin:30px 0 8px}
 .bub{position:relative;max-width:84%;padding:14px 18px;border-radius:20px;background:#2b3078;color:#fff;font-size:16px;font-weight:500;text-align:left}
@@ -170,8 +170,8 @@ img{display:block;max-width:100%}
 /* 관리진 */
 .spec{margin-top:28px;display:grid;gap:10px}
 .spec div{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:17px 18px;border-radius:14px;background:#fff;border:1px solid var(--line);text-align:left}
-.spec span{font-size:14.5px;color:var(--sub)}
-.spec strong{font-size:17px;font-weight:900;color:var(--navy);text-align:right}
+.spec span{flex:1 1 auto;min-width:0;font-size:14.5px;color:var(--sub);word-break:keep-all}
+.spec strong{flex:none;white-space:nowrap;font-size:17px;font-weight:900;color:var(--navy);text-align:right}
 .spec .top{background:var(--blue);border:0}.spec .top span{color:#dfe3ff}.spec .top strong{color:#fff}
 .bld{display:grid;grid-template-columns:minmax(0,1fr) 54px minmax(0,1fr);align-items:end;margin-top:30px;gap:0}
 .bld .b{border-radius:12px 12px 0 0;padding:16px 8px;font-weight:900;font-size:15px;line-height:1.35;color:#fff}
@@ -242,7 +242,7 @@ a:focus-visible{outline:3px solid var(--peri);outline-offset:3px}
   <svg style="transform:scaleX(-1)"><use href="#leaf"/></svg>
  </div>
  <div class="infobar">
-  <div><strong>오전 8시~밤 12시</strong><span>이용 시간</span></div>
+  <div><strong>밤 12시까지</strong><span>오전 8시부터</span></div>
   <div><strong>72석</strong><span>1~4층 건물 전체</span></div>
   <div><strong>매주 1:1</strong><span>면담·리포트</span></div>
  </div>
@@ -284,17 +284,17 @@ a:focus-visible{outline:3px solid var(--peri);outline-offset:3px}
   <div class="no">
    <h3>자리만 빌려주는 곳</h3>
    <ul>
-    <li><svg class="ic"><use href="#x"/></svg>휴대폰은 각자 알아서</li>
+    <li><svg class="ic"><use href="#x"/></svg>휴대폰은 각자</li>
     <li><svg class="ic"><use href="#x"/></svg>인터넷도 그대로</li>
-    <li><svg class="ic"><use href="#x"/></svg>언제 오고 갔는지 모름</li>
+    <li><svg class="ic"><use href="#x"/></svg>출입 확인 없음</li>
    </ul>
   </div>
   <div class="yes">
    <h3>독재인 공릉</h3>
    <ul>
-    <li><svg class="ic"><use href="#ck"/></svg>등원하면 휴대폰부터 수거</li>
+    <li><svg class="ic"><use href="#ck"/></svg>등원하면<br>휴대폰 수거</li>
     <li><svg class="ic"><use href="#ck"/></svg>학습 사이트 외 인터넷 차단</li>
-    <li><svg class="ic"><use href="#ck"/></svg>입실·퇴실 기록 학부모님께 바로 발송</li>
+    <li><svg class="ic"><use href="#ck"/></svg>입퇴실 학부모님께 알림</li>
    </ul>
   </div>
  </div>
@@ -314,7 +314,7 @@ a:focus-visible{outline:3px solid var(--peri);outline-offset:3px}
 
 <!-- Q 리포트 -->
 <section class="sec paper v">
- <div class="q"><b>Q</b>가서 엎드려 자는지, 노는지 어떻게 알아요?</div>
+ <div class="q"><b>Q</b>자는지 노는지, 어떻게 알아요?</div>
  <h2 class="h">학생 상황을 매주<br><span class="em">숨김없이 보고드립니다</span></h2>
  <div class="flow rv">
   <div class="f"><span>1</span>명문대 멘토가<br>면담 정리</div>
@@ -326,7 +326,7 @@ a:focus-visible{outline:3px solid var(--peri);outline-offset:3px}
  <div class="phone rv">
   <div class="badge">매주<br>1회</div>
   <div class="screen">
-   <div class="top"><span>독재인 공릉</span><span>이번 주</span></div>
+   <div class="top"><span>독재인 공릉</span></div>
    <h5>주간 학습 리포트</h5>
    <div class="row"><b>과목별 계획 점검</b><div class="sk" style="width:92%"></div><div class="sk" style="width:70%"></div></div>
    <div class="row"><b>공부법 코칭</b><div class="sk" style="width:85%"></div></div>
@@ -390,7 +390,7 @@ a:focus-visible{outline:3px solid var(--peri);outline-offset:3px}
  <div class="spec rv">
   <div class="top"><span>직접 지도</span><strong>2026 서울대 합격생 영어</strong></div>
   <div><span>자체 개발 교재·단어장</span><strong>10권 시리즈</strong></div>
-  <div><span>독학재수 전문 관리 시스템</span><strong>노원·대치 독학재수 학원에서 전수</strong></div>
+  <div><span>관리 시스템</span><strong>노원·대치 독학재수<br>학원에서 전수</strong></div>
   <div><span>입시설명회 · 입시 로드맵 상담</span><strong>매년 진행</strong></div>
  </div>
  <div class="bld rv" aria-label="PMP 학원 바로 옆 건물이 독재인">
