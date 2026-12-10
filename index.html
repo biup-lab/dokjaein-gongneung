@@ -499,7 +499,7 @@ a:focus-visible{outline:3px solid var(--peri);outline-offset:3px}
  document.getElementById('tt').innerHTML=rows.map(r=>`<li class="${r[2]?'meal':''}"><b>${r[0]}</b><span>${r[1]}</span></li>`).join('');
 
  /* 상담 신청 수신 주소 — Apps Script 웹 앱 /exec 주소 */
- const LEAD_URL='';
+ const LEAD_URL='https://script.google.com/macros/s/AKfycbyMYmpYUX_nEYLX2GYDFrX4NYtxDKjziieXgFIawsDpZGv_QYNx478iWKFhTSCeJM2OLA/exec';
  {const f=document.getElementById('lf'),er=document.getElementById('er'),sb=document.getElementById('sb'),qs=[...f.querySelectorAll('.qa')],data={};let grade='';
  const open=q=>qs.forEach(x=>x.classList.toggle('open',x===q));
  qs.forEach((q,i)=>{q.querySelector('.qh').addEventListener('click',()=>open(q.classList.contains('open')?null:q));
