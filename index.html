@@ -192,6 +192,48 @@ img{display:block;max-width:100%}
 .who .card small{display:block;font-weight:500;color:var(--sub);font-size:14px}
 .ck{flex:none;width:28px;height:28px;border-radius:50%;background:var(--blue);display:grid;place-items:center;color:#fff}
 .ck svg{width:16px;height:16px}
+/* 신청서 */
+.apply{margin-top:26px;background:#fff;border-radius:20px;padding:24px 18px 22px;text-align:left;box-shadow:0 6px 22px rgba(22,26,69,.08)}
+.apply h3{margin:0;font-size:21px;font-weight:900;color:var(--navy);text-align:center}
+.lead2{margin:6px 0 4px;font-size:15px;color:var(--sub);text-align:center}
+.apply fieldset{border:0;margin:6px 0 0;padding:0}
+.apply legend{display:flex;gap:8px;align-items:flex-start;font-size:16px;font-weight:700;color:var(--navy);margin-bottom:4px;padding:0;line-height:1.45}
+.apply legend b{flex:none;display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--blue);color:#fff;font-size:13px;margin-top:1px}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:14px}
+.opts.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.opt{position:relative}
+.opt input{position:absolute;opacity:0;pointer-events:none}
+.opt span{display:flex;align-items:center;gap:9px;min-height:42px;padding:4px 0;border-bottom:1px solid #eef0f6;font-size:15px;color:var(--ink);cursor:pointer;white-space:nowrap}
+.opt span::before{content:"";flex:none;width:18px;height:18px;border-radius:50%;border:1.5px solid #c5c9dc;background:#fff;box-sizing:border-box}
+.opt input:checked+span{color:var(--blue);font-weight:700}
+.opt input:checked+span::before{border:5px solid var(--blue)}
+.opt input:focus-visible+span{outline:3px solid var(--peri);outline-offset:2px;border-radius:6px}
+.acc{border-bottom:1px solid #e6e8f3!important;padding-bottom:2px!important}
+.acc legend{position:relative;width:100%;cursor:pointer;padding:12px 26px 10px 0!important;margin:0!important;flex-wrap:wrap}
+.acc legend .qt{flex:1;min-width:0}
+.acc legend .ans{flex-basis:100%;font-style:normal;font-size:14.5px;font-weight:700;color:var(--blue);padding-left:30px;margin-top:2px}
+.acc legend .ans:empty{display:none}
+.acc .chev{position:absolute;right:4px;top:18px;width:9px;height:9px;border-right:2px solid #9aa0b8;border-bottom:2px solid #9aa0b8;transform:rotate(45deg);transition:transform .2s}
+.acc.open .chev{transform:rotate(-135deg);top:22px}
+.acc .opts{display:none;padding-bottom:10px}
+.acc.open .opts{display:grid}
+.acc legend:focus-visible{outline:3px solid var(--peri);outline-offset:2px;border-radius:6px}
+.field{display:block;margin-top:22px}
+.field span{display:block;font-size:16px;font-weight:700;color:var(--navy);margin-bottom:8px}
+.field input{width:100%;min-height:50px;border:1.5px solid var(--line);border-radius:12px;padding:0 14px;font:inherit;font-size:17px}
+.field input:focus{outline:none;border-color:var(--blue)}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.agree{display:flex;gap:10px;align-items:flex-start;margin-top:18px;font-size:14.5px;color:var(--ink)}
+.agree input{width:20px;height:20px;margin:2px 0 0;accent-color:var(--blue);flex:none}
+.agree small{display:block;color:#8a8fa8;font-size:12.5px;margin-top:3px;line-height:1.5}
+.err{min-height:20px;margin:10px 0 0;font-size:14px;color:#c0392b;font-weight:700}
+.apply .btn{width:100%;margin-top:6px;border:0;cursor:pointer;font-family:inherit}
+.apply .btn[disabled]{opacity:.6}
+.done{margin-top:26px;background:#fff;border-radius:20px;padding:34px 20px;box-shadow:0 6px 22px rgba(22,26,69,.08)}
+.done .big{width:56px;height:56px;margin:0 auto 14px}.done .big svg{width:28px;height:28px}
+.done h3{margin:0;font-size:21px;font-weight:900;color:var(--navy)}
+.done p{margin:8px 0 0;color:var(--sub);font-size:16px}
+.tel{margin:20px 0 0;font-size:15px;color:var(--sub)}.tel a{color:var(--blue);font-weight:900;text-decoration:none;white-space:nowrap}
 /* 상담 */
 .info{margin-top:26px;display:grid;gap:8px}
 .info div{display:grid;grid-template-columns:88px minmax(0,1fr);gap:10px;align-items:center;padding:14px 16px;border-radius:14px;background:#fff;border:1px solid var(--line);text-align:left;font-size:15px}
@@ -430,22 +472,34 @@ a:focus-visible{outline:3px solid var(--peri);outline-offset:3px}
  </div>
 </section>
 
-<!-- Q 상담 -->
+<!-- 상담 신청 -->
 <section class="sec sky" id="consult">
  <div class="q"><b>Q</b>우리 자녀에게 맞을까요?</div>
  <h2 class="h">성적표보다<br><span class="em">학생의 성향을 먼저 여쭤봅니다</span></h2>
  <div class="info">
-  <div class="hl"><span>방문 상담</span><strong>30분</strong></div>
-  <div><span>함께 보는 것</span><strong>학생 성향·학습 환경·태도</strong></div>
-  <div><span>기본 포함</span><strong>1:1 면담·코칭·주간 리포트</strong></div>
+  <div class="hl"><span>기본 포함</span><strong>1:1 면담·코칭·주간 리포트</strong></div>
   <div><span>추가 비용</span><strong>없습니다</strong></div>
   <div><span>이용 시간</span><strong>오전 8시 ~ 밤 12시</strong></div>
  </div>
- <p class="desc"><strong style="color:var(--ink)">직접 오셔서 공간을 보고 결정하세요.</strong></p>
- <div class="cta">
-  <a class="btn main" href="https://map.naver.com/p/entry/place/2081234783" target="_blank" rel="noopener">방문 상담 예약하기</a>
-  <a class="btn line" href="tel:050713277445"><svg><use href="#tel"/></svg>전화 상담 0507-1327-7445</a>
+ <form id="apply" class="apply" novalidate>
+  <h3>상담 신청</h3>
+  <p class="lead2">세 가지만 답해 주시면,<br>확인 후 원장이 직접 연락드립니다.</p>
+  <fieldset class="acc"><legend tabindex="0" role="button" aria-expanded="false"><b>1</b><span class="qt">독재인 공릉을 어떻게 알게 되셨나요?</span><em class="ans"></em><i class="chev"></i></legend><div class="opts"><label class="opt"><input type="radio" name="source" value="네이버 검색" required><span>네이버 검색</span></label><label class="opt"><input type="radio" name="source" value="네이버 블로그" required><span>네이버 블로그</span></label><label class="opt"><input type="radio" name="source" value="지인 소개" required><span>지인 소개</span></label><label class="opt"><input type="radio" name="source" value="PMP 학원" required><span>PMP 학원</span></label><label class="opt"><input type="radio" name="source" value="지나가다 봄" required><span>지나가다 봄</span></label><label class="opt"><input type="radio" name="source" value="기타" required><span>기타</span></label></div></fieldset>
+  <fieldset class="acc"><legend tabindex="0" role="button" aria-expanded="false"><b>2</b><span class="qt">자녀 공부에서 지금 가장 걱정되는 것은?</span><em class="ans"></em><i class="chev"></i></legend><div class="opts"><label class="opt"><input type="radio" name="worry" value="휴대폰·딴짓" required><span>휴대폰·딴짓</span></label><label class="opt"><input type="radio" name="worry" value="계획 없는 공부" required><span>계획 없는 공부</span></label><label class="opt"><input type="radio" name="worry" value="혼자 집중 안 됨" required><span>혼자 집중 안 됨</span></label><label class="opt"><input type="radio" name="worry" value="모르는 문제" required><span>모르는 문제</span></label><label class="opt"><input type="radio" name="worry" value="늦은 귀가" required><span>늦은 귀가</span></label><label class="opt"><input type="radio" name="worry" value="기타" required><span>기타</span></label></div></fieldset>
+  <fieldset class="acc"><legend tabindex="0" role="button" aria-expanded="false"><b>3</b><span class="qt">관리형 독서실을 고를 때 가장 중요하게 보시는 것은?</span><em class="ans"></em><i class="chev"></i></legend><div class="opts"><label class="opt"><input type="radio" name="priority" value="면담·리포트" required><span>면담·리포트</span></label><label class="opt"><input type="radio" name="priority" value="공부 분위기" required><span>공부 분위기</span></label><label class="opt"><input type="radio" name="priority" value="집과 가까움" required><span>집과 가까움</span></label><label class="opt"><input type="radio" name="priority" value="질의응답" required><span>질의응답</span></label><label class="opt"><input type="radio" name="priority" value="안전한 귀가" required><span>안전한 귀가</span></label><label class="opt"><input type="radio" name="priority" value="비용" required><span>비용</span></label></div></fieldset>
+  <fieldset class="acc"><legend tabindex="0" role="button" aria-expanded="false"><span class="qt">자녀 학년</span><em class="ans"></em><i class="chev"></i></legend><div class="opts g3"><label class="opt"><input type="radio" name="grade" value="예비고1(중3)" required><span>예비고1</span></label><label class="opt"><input type="radio" name="grade" value="고1" required><span>고1</span></label><label class="opt"><input type="radio" name="grade" value="고2" required><span>고2</span></label><label class="opt"><input type="radio" name="grade" value="고3" required><span>고3</span></label><label class="opt"><input type="radio" name="grade" value="재수생" required><span>재수생</span></label><label class="opt"><input type="radio" name="grade" value="기타" required><span>기타</span></label></div></fieldset>
+  <label class="field"><span>연락처</span><input type="tel" name="phone" inputmode="tel" autocomplete="tel" placeholder="010-0000-0000" required></label>
+  <input type="text" name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+  <label class="agree"><input type="checkbox" name="agree" required><span>개인정보 수집·이용에 동의합니다 <small>수집 항목: 자녀 학년, 연락처, 설문 답변 · 목적: 상담 연락 · 보관: 상담 후 1년, 요청 시 바로 삭제</small></span></label>
+  <p class="err" id="err" role="alert"></p>
+  <button class="btn main" type="submit" id="send">상담 신청하기</button>
+ </form>
+ <div class="done" id="done" hidden>
+  <div class="ck big"><svg><use href="#ck"/></svg></div>
+  <h3>신청이 접수되었습니다</h3>
+  <p>남겨 주신 연락처로<br>원장이 직접 연락드리겠습니다.</p>
  </div>
+ <p class="tel">바로 통화를 원하시면 <a href="tel:050713277445">0507-1327-7445</a></p>
  <p class="addr"><strong>서울 노원구 공릉로 154-8</strong>PMP 학원 바로 옆 건물</p>
 </section>
 
@@ -454,13 +508,51 @@ a:focus-visible{outline:3px solid var(--peri);outline-offset:3px}
 
 <nav class="sticky" aria-label="상담">
  <a class="btn line" href="tel:050713277445"><svg><use href="#tel"/></svg>전화</a>
- <a class="btn main" href="https://map.naver.com/p/entry/place/2081234783" target="_blank" rel="noopener">방문 상담 예약</a>
+ <a class="btn main" href="#apply">상담 신청</a>
 </nav>
 
 <script>
 {
  const rows=[["자율 1교시","08:00 ~ 08:50"],["1교시","09:00 ~ 10:20"],["2교시","10:40 ~ 12:00"],["점심식사","12:00 ~ 13:00",1],["3교시","13:00 ~ 14:20"],["4교시","14:40 ~ 16:00"],["5교시","16:20 ~ 18:00"],["저녁식사","18:00 ~ 19:00",1],["6교시","19:00 ~ 20:20"],["7교시","20:30 ~ 21:50"],["자율 교시","22:00 ~ 24:00"]];
  document.getElementById('tt').innerHTML=rows.map(r=>`<li class="${r[2]?'meal':''}"><b>${r[0]}</b><span>${r[1]}</span></li>`).join('');
+
+ const ENDPOINT='';
+ const accs=[...document.querySelectorAll('.acc')];
+ const setOpen=(a,o)=>{a.classList.toggle('open',o);a.querySelector('legend').setAttribute('aria-expanded',o)};
+ accs.forEach((a,i)=>{
+  const lg=a.querySelector('legend');
+  const tog=()=>{const o=!a.classList.contains('open');accs.forEach(x=>setOpen(x,false));setOpen(a,o)};
+  lg.addEventListener('click',tog);
+  lg.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();tog()}});
+  a.querySelectorAll('input').forEach(r=>r.addEventListener('change',()=>{
+   a.querySelector('.ans').textContent=r.nextElementSibling.textContent;
+   setOpen(a,false);
+   const nx=accs.slice(i+1).find(x=>!x.querySelector('input:checked'));
+   if(nx)setOpen(nx,true);else document.querySelector('.field input').focus({preventScroll:true});
+  }));
+ });
+
+ const f=document.getElementById('apply'),err=document.getElementById('err'),btn=document.getElementById('send');
+ f.addEventListener('submit',async e=>{
+  e.preventDefault();err.textContent='';
+  const d=Object.fromEntries(new FormData(f).entries());
+  if(d.website)return;
+  const miss=[['source','1번 질문'],['worry','2번 질문'],['priority','3번 질문'],['grade','자녀 학년']].find(([k])=>!d[k]);
+  if(miss){err.textContent=miss[1]+'에 답해 주세요.';const a=f.querySelector(`input[name="${miss[0]}"]`).closest('.acc');accs.forEach(x=>setOpen(x,false));setOpen(a,true);return}
+  const ph=(d.phone||'').replace(/[^0-9]/g,'');
+  if(ph.length<10||ph.length>11){err.textContent='연락처를 다시 확인해 주세요.';return}
+  if(!d.agree){err.textContent='개인정보 수집·이용에 동의해 주세요.';return}
+  btn.disabled=true;btn.textContent='보내는 중…';
+  const data={branch:'독재인 공릉',source:d.source,worry:d.worry,priority:d.priority,grade:d.grade,phone:ph.replace(/^(\d{3})(\d{3,4})(\d{4})$/,'$1-$2-$3'),page:location.href,at:new Date().toISOString()};
+  try{
+   if(!ENDPOINT)throw new Error('no endpoint');
+   await fetch(ENDPOINT,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify(data)});
+   f.hidden=true;document.getElementById('done').hidden=false;document.getElementById('done').scrollIntoView({behavior:'smooth',block:'center'});
+  }catch(_){
+   btn.disabled=false;btn.textContent='상담 신청하기';
+   err.textContent='전송이 되지 않았어요. 0507-1327-7445로 전화 주시면 바로 도와드리겠습니다.';
+  }
+ });
  const els=document.querySelectorAll('.rv');
  if('IntersectionObserver' in window){
   const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{threshold:.15});
